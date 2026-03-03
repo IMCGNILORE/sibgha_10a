@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Football Ticket Booking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        button {
+            background: #2c5364;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #1b3a4b;
+        }
+
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .seat {
+            background: #ddd;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .seat.selected {
+            background: green;
+            color: white;
+        }
+
+        .total {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .confirmation {
+            margin-top: 15px;
+            color: green;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Football Match Tickets</h1>
+
+    <p><strong>Team A</strong> vs <strong>Team B</strong></p>
+    <p>Date: 25 March 2026</p>
+    <p>Venue: National Stadium</p>
+    <p>Price per Ticket: $25</p>
+
+    <label>Your Name</label>
+    <input type="text" id="name">
+
+    <label>Select Seats</label>
+    <div class="seats" id="seats"></div>
+
+    <div class="total" id="total">Total: $0</div>
+
+    <button onclick="book()">Book Tickets</button>
+
+    <div class="confirmation" id="confirmation"></div>
+</div>
+
+<script>
+    const seatPrice = 25;
+    const seatContainer = document.getElementById("seats");
+    let selectedSeats = [];
+
+    for (let i = 1; i <= 18; i++) {
+        const seat = document.createElement("div");
+        seat.className = "seat";
+        seat.innerText = i;
+
+        seat.onclick = function () {
+            if (seat.classList.contains("selected")) {
+                seat.classList.remove("selected");
+                selectedSeats = selectedSeats.filter(s => s !== i);
+            } else {
+                seat.classList.add("selected");
+                selectedSeats.push(i);
+            }
+            updateTotal();
+        };
+
+        seatContainer.appendChild(seat);
+    }
+
+    function updateTotal() {
+        document.getElementById("total").innerText =
+            "Total: $" + (selectedSeats.length * seatPrice);
+    }
+
+    function book() {
+        const name = document.getElementById("name").value;
+
+        if (name === "" || selectedSeats.length === 0) {
+            alert("Please enter your name and select at least one seat.");
+            return;
+        }
+
+        document.getElementById("confirmation").innerText =
+            "Booking confirmed for " + name +
+            ". Seats: " + selectedSeats.join(", ");
+    }
+</script>
+
+</body>
+</html>
